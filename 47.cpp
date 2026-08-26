@@ -1,15 +1,15 @@
 #include<iostream>
 using namespace std;
-void reverse(string& str,int i,int j){
-    if(i>j) return ;
-    swap(str[i],str[j]);
+void reverse(string& str,int i){
+    if(i>=str.size()/2) return ;
+    swap(str[i],str[str.size()-1-i]);
     i++;
-    j--;
- reverse(str,i,j);
-
+    reverse(str,i);
 }
+
+
 int main(){
    string str="ayush";
-  reverse(str,0,str.size()-1);
+  reverse(str,0);
   cout<<str<<endl;
 return 0;}
